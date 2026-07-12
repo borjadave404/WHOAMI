@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dave Borja — Electronics Innovator &amp; Embedded Systems Developer</title>
+<meta name="description" content="Portfolio of Dave Borja: circuit design, embedded systems, IoT, and network engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:            #0b0e14;
+    --surface:       #12161f;
+    --surface-2:     #171c27;
+    --border:        #232a38;
+    --text:          #c9d1d9;
+    --text-dim:      #7d8a9e;
+    --accent:        #e3b341;
+    --accent-dim:    #8a6c2c;
+    --teal:          #4fd6be;
+    --magenta:       #c678dd;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+    --radius: 6px;
+    --maxw: 920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--sans); line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--accent); outline-offset:3px;
+  }
+  ::selection{ background:var(--accent-dim); color:#fff; }
+  img{ max-width:100%; display:block; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  /* Tab nav */
+  .tabbar{ position:sticky; top:0; z-index:50; background:rgba(11,14,20,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+  .tabbar-inner{ max-width:var(--maxw); margin:0 auto; padding:0 16px; display:flex; align-items:center; gap:2px; overflow-x:auto; }
+  .tab{ font-family:var(--mono); font-size:13px; color:var(--text-dim); padding:12px 16px; border-right:1px solid var(--border);
+    white-space:nowrap; position:relative; background:none; border-top:none; border-left:none; border-bottom:none; cursor:pointer; }
+  .tab:hover{ color:var(--text); text-decoration:none; }
+  .tab.active{ color:var(--accent); background:var(--surface); }
+  .tab.active::after{ content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--accent); }
+  .tab .dot{ color:var(--magenta); }
+
+  /* Hero terminal */
+  .hero{ padding:56px 0 40px; }
+  .hero-grid{ display:grid; grid-template-columns:1fr; gap:24px; }
+  .terminal{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:0 20px 60px -20px rgba(0,0,0,0.6); }
+  .term-chrome{ display:flex; align-items:center; gap:8px; padding:10px 14px; background:var(--surface-2); border-bottom:1px solid var(--border); }
+  .term-dot{ width:11px; height:11px; border-radius:50%; }
+  .term-dot.red{ background:#e5534b; } .term-dot.yellow{ background:#e3b341; } .term-dot.green{ background:#57ab5a; }
+  .term-title{ margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-dim); }
+  .term-body{ padding:24px 20px; font-family:var(--mono); font-size:14.5px; min-height:170px; }
+  .term-line{ margin:0 0 6px; }
+  .prompt{ color:var(--teal); }
+  .out{ color:var(--text); white-space:pre-wrap; }
+  .out .role{ color:var(--accent); }
+
+  .hero-tagline{ margin-top:20px; color:var(--text-dim); font-size:15px; max-width:62ch; }
+  .hero-links{ margin-top:18px; display:flex; gap:18px; flex-wrap:wrap; font-family:var(--mono); font-size:13px; }
+
+  section{ padding:56px 0; border-top:1px solid var(--border); }
+  .section-head{ display:flex; align-items:baseline; gap:10px; margin-bottom:28px; }
+  .section-head .comment{ font-family:var(--mono); color:var(--text-dim); font-size:13px; }
+  .section-head h2{ font-family:var(--mono); font-size:22px; font-weight:600; color:var(--text); margin:0; }
+  .section-head h2 .fn{ color:var(--teal); }
+  .section-head h2 .punc{ color:var(--text-dim); }
+
+  /* About */
+  .about-grid{ display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:start; }
+  .about-photo{ width:120px; height:120px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); }
+  .about-photo img{ width:100%; height:100%; object-fit:cover; }
+  .about-body p{ max-width:64ch; color:var(--text); }
+  .about-facts{ margin-top:16px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 20px; font-family:var(--mono); font-size:13px; color:var(--text-dim); }
+  .about-facts b{ color:var(--text); font-weight:500; }
+  @media (max-width:560px){ .about-grid{ grid-template-columns:1fr; } .about-photo{ width:88px; height:88px; } }
+
+  /* Skills */
+  .skills-grid{ display:grid; grid-template-columns:1fr; gap:28px; }
+  @media (min-width:720px){ .skills-grid{ grid-template-columns:1fr 1fr; } }
+  .skill-group h3{ font-family:var(--mono); font-size:13px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.06em; margin:0 0 14px; font-weight:500; }
+  .skill{ margin-bottom:10px; }
+  .skill-top{ display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:3px; }
+  .skill-name{ color:var(--text); }
+  .skill-pct{ font-family:var(--mono); color:var(--accent); font-size:12.5px; }
+  .skill-bar{ font-family:var(--mono); font-size:13px; letter-spacing:-1px; color:var(--teal); overflow:hidden; white-space:nowrap; }
+  .skill-bar .empty{ color:var(--border); }
+
+  /* Resume / experience */
+  .timeline{ display:flex; flex-direction:column; gap:22px; }
+  .tl-item{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px 18px 20px; }
+  .tl-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .tl-head h3{ margin:0; font-size:16px; color:var(--text); font-weight:600; }
+  .tl-head .yr{ font-family:var(--mono); font-size:12.5px; color:var(--accent); }
+  .tl-org{ font-family:var(--mono); font-size:12.5px; color:var(--text-dim); margin:4px 0 10px; }
+  .tl-item ul{ margin:0; padding-left:18px; color:var(--text-dim); font-size:14px; }
+  .tl-item ul li{ margin-bottom:4px; }
+  .tl-item p{ margin:0; color:var(--text-dim); font-size:14px; }
+  .subhead{ font-family:var(--mono); font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.08em; margin:36px 0 14px; }
+  .subhead:first-child{ margin-top:0; }
+
+  /* Projects */
+  .proj-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+  .proj-card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+  .proj-thumb{ aspect-ratio:4/3; background:var(--surface-2); overflow:hidden; }
+  .proj-thumb img{ width:100%; height:100%; object-fit:cover; }
+  .proj-info{ padding:12px 14px 14px; }
+  .proj-info h3{ margin:0 0 4px; font-size:14.5px; color:var(--text); font-weight:600; }
+  .proj-tag{ font-family:var(--mono); font-size:11px; color:var(--magenta); }
+
+  /* Services */
+  .services-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  .service{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px; }
+  .service h3{ margin:0 0 8px; font-size:15px; color:var(--teal); font-family:var(--mono); font-weight:600; }
+  .service p{ margin:0; color:var(--text-dim); font-size:13.5px; }
+
+  /* Contact */
+  .contact-term{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:24px; font-family:var(--mono); font-size:14px; }
+  .contact-term .prompt{ display:block; margin-bottom:14px; }
+  .contact-methods{ display:flex; flex-direction:column; gap:10px; }
+  .contact-methods a{ color:var(--text); }
+  .contact-methods a:hover{ color:var(--teal); }
+  .contact-methods .k{ color:var(--text-dim); }
+
+  footer{ padding:32px 0 48px; text-align:center; font-family:var(--mono); font-size:12px; color:var(--text-dim); }
+
+  @media (max-width:600px){
+    .hero{ padding:36px 0 28px; }
+    .term-body{ padding:18px 14px; font-size:13.5px; }
+    section{ padding:40px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="tabbar" aria-label="Section navigation">
+  <div class="tabbar-inner">
+    <button class="tab active" data-target="#about"><span class="dot">●</span> about.md</button>
+    <button class="tab" data-target="#skills">skills.txt</button>
+    <button class="tab" data-target="#resume">resume.log</button>
+    <button class="tab" data-target="#projects">projects</button>
+    <button class="tab" data-target="#services">services.txt</button>
+    <button class="tab" data-target="#contact">contact.sh</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="terminal">
+      <div class="term-chrome">
+        <span class="term-dot red"></span><span class="term-dot yellow"></span><span class="term-dot green"></span>
+        <span class="term-title">dave@bombon: ~</span>
+      </div>
+      <div class="term-body" id="termBody">
+        <noscript>
+          <p class="term-line"><span class="prompt">$</span> whoami</p>
+          <p class="term-line out"><span class="role">Dave Borja</span> — Electronics Innovator &amp; Embedded Systems Developer</p>
+        </noscript>
+      </div>
+    </div>
+
+    <p class="hero-tagline">Turning ideas into working electronic systems — circuit design, embedded programming, IoT integration, and network infrastructure, built from Bombon, Camarines Sur, Philippines.</p>
+
+    <div class="hero-links">
+      <a href="https://github.com/borjadave404" target="_blank" rel="noopener">github.com/borjadave404</a>
+      <a href="mailto:borjadave404@gmail.com">borjadave404@gmail.com</a>
+      <a href="https://www.facebook.com/daveBorja404/" target="_blank" rel="noopener">facebook</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="section-head"><span class="comment">//</span><h2><span class="fn">about</span><span class="punc">()</span></h2></div>
+    <div class="about-grid">
+      <div class="about-photo"><img src="https://davezborja.github.io/Portfolio/assets/img/my-profile-img.jpg" alt="Dave Borja"></div>
+      <div>
+        <div class="about-body">
+          <p>Hi! I'm Dave Borja from San Jose, Bombon, Camarines Sur. Ever since I was a child, I've had a strong curiosity about how things work — a curiosity that turned into a passion for building, creating, and discovering new ways to bring ideas to life.</p>
+          <p>I enjoy hands-on projects involving electronics, circuits, and embedded systems: designing circuits, programming microcontrollers, and creating smart, automated solutions. I'm a creative thinker and self-learner who believes even small ideas can spark big innovations.</p>
+        </div>
+        <div class="about-facts">
+          <div><b>Birthday:</b> 11 September 1998</div>
+          <div><b>Age:</b> 26</div>
+          <div><b>Degree:</b> BSIT, Electronics</div>
+          <div><b>City:</b> Bombon, Camarines Sur</div>
+          <div><b>Email:</b> borjadave404@gmail.com</div>
+          <div><b>Phone:</b> +63 950 612 4829</div>
+          <div><b>Freelance:</b> Available</div>
+          <div><b>GitHub:</b> github.com/borjadave404</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head"><span class="comment">$</span><h2><span class="fn">cat</span> skills.txt</h2></div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Electronics &amp; Embedded</h3>
+        <div id="skills-electronics"></div>
+      </div>
+      <div class="skill-group">
+        <h3>Networking</h3>
+        <div id="skills-networking"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resume">
+    <div class="section-head"><span class="comment">$</span><h2><span class="fn">tail</span> resume.log</h2></div>
+
+    <div class="subhead">Education</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-head"><h3>Master of Technology (MOT)</h3><span class="yr">Ongoing</span></div>
+        <div class="tl-org">Batangas State University</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head"><h3>BS in Industrial Technology, major in Electronics</h3><span class="yr">2024</span></div>
+        <div class="tl-org">Central Bicol State University of Agriculture — Sta. Cruz, Ratay, Calabanga, Camarines Sur</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head"><h3>TVL — Computer System Servicing</h3><span class="yr">2010–2014</span></div>
+        <div class="tl-org">Quipayo National High School — San Antonio, Quipayo, Calabanga, Camarines Sur</div>
+      </div>
+    </div>
+
+    <div class="subhead">Experience</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-head"><h3>Electronics Instructor</h3><span class="yr">2024</span></div>
+        <div class="tl-org">Central Bicol State University of Agriculture</div>
+        <ul>
+          <li>Teach core electronics courses covering circuit theory, embedded systems, and microcontroller programming.</li>
+          <li>Guide students through hands-on labs in circuit design, prototyping, and troubleshooting.</li>
+          <li>Develop course materials and practical exercises aligned with current industry practices.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head"><h3>ICT Coordinator / Network Administrator</h3><span class="yr">2024</span></div>
+        <div class="tl-org">Central Bicol State University of Agriculture</div>
+        <ul>
+          <li>Oversee and lead the ICT department, managing network infrastructure and strategic IT initiatives.</li>
+          <li>Troubleshoot network issues, improving reliability and minimizing downtime.</li>
+          <li>Design and implement network security protocols for robust data protection and compliance.</li>
+          <li>Provide technical support to faculty and staff on complex IT challenges.</li>
+          <li>Plan and execute system upgrades in collaboration with the IT team.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head"><h3>Research Assistant</h3><span class="yr">2023–2024</span></div>
+        <div class="tl-org">Central Bicol State University of Agriculture</div>
+        <ul>
+          <li>Designed and constructed a prototype distiller for nipa alcohol production.</li>
+          <li>Explored fermentation techniques, studying factors influencing yield and quality.</li>
+          <li>Assessed nipa palm as a raw material for alcohol production.</li>
+          <li>Conducted an extensive literature review of nipa alcohol production methods, historical and modern.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head"><span class="comment">//</span><h2><span class="fn">projects</span><span class="punc">[]</span></h2></div>
+    <div class="proj-grid">
+      <div class="proj-card"><div class="proj-thumb"><img src="https://davezborja.github.io/Portfolio/assets/img/portfolio/app-1.jpg" alt="Agricultural automation project"></div><div class="proj-info"><h3>Agricultural Automation</h3><span class="proj-tag">automation</span></div></div>
+      <div class="proj-card"><div class="proj-thumb"><img src="https://davezborja.github.io/Portfolio/assets/img/portfolio/product-1.jpg" alt="IoT project"></div><div class="proj-info"><h3>Internet of Things</h3><span class="proj-tag">iot</span></div></div>
+      <div class="proj-card"><div class="proj-thumb"><img src="https://davezborja.github.io/Portfolio/assets/img/portfolio/branding-2.jpg" alt="Schematic diagram"></div><div class="proj-info"><h3>Schematic Diagram</h3><span class="proj-tag">pcb</span></div></div>
+      <div class="proj-card"><div class="proj-thumb"><img src="https://davezborja.github.io/Portfolio/assets/img/portfolio/branding-3.jpg" alt="PCB design"></div><div class="proj-info"><h3>PCB Design</h3><span class="proj-tag">pcb</span></div></div>
+      <div class="proj-card"><div class="proj-thumb"><img src="https://davezborja.github.io/Portfolio/assets/img/portfolio/branding-1.jpg" alt="AutoCAD and design"></div><div class="proj-info"><h3>CAD &amp; 3D Design</h3><span class="proj-tag">cad</span></div></div>
+      <div class="proj-card"><div class="proj-thumb"><img src="https://davezborja.github.io/Portfolio/assets/img/portfolio/app-11.jpg" alt="Agricultural automation project"></div><div class="proj-info"><h3>Agricultural Automation</h3><span class="proj-tag">automation</span></div></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-head"><span class="comment">//</span><h2><span class="fn">services</span><span class="punc">.offer()</span></h2></div>
+    <div class="services-grid">
+      <div class="service"><h3>Circuit Design &amp; Prototyping</h3><p>Custom circuits from schematic to breadboard or PCB prototype — component selection, simulation, and real-world testing.</p></div>
+      <div class="service"><h3>Automation (Home &amp; Agriculture)</h3><p>Arduino/ESP-based automation for lighting, irrigation, environmental monitoring, and livestock management.</p></div>
+      <div class="service"><h3>Microcontroller Programming</h3><p>Firmware for Arduino, ESP32, and Raspberry Pi Pico — automation, sensors, wireless comms, and real-time control.</p></div>
+      <div class="service"><h3>Networking Setup &amp; Configuration</h3><p>Routers, switches, VLANs, and wireless access points — IP addressing, DHCP, NAT, and secure segmentation.</p></div>
+      <div class="service"><h3>Troubleshooting &amp; Reverse Engineering</h3><p>Hardware and firmware diagnostics, signal tracing, and schematic recreation for undocumented systems.</p></div>
+      <div class="service"><h3>AutoCAD &amp; 3D Modeling</h3><p>2D drafting for schematics and wiring diagrams, plus 3D SketchUp models for enclosures and prototypes.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head"><span class="comment">$</span><h2><span class="fn">contact</span> --send</h2></div>
+    <div class="contact-term">
+      <span class="prompt">$ echo $REACH_ME</span>
+      <div class="contact-methods">
+        <div><span class="k">email</span> — <a href="mailto:borjadave404@gmail.com">borjadave404@gmail.com</a></div>
+        <div><span class="k">phone</span> — <a href="tel:+639506124829">+63 950 612 4829</a></div>
+        <div><span class="k">address</span> — 4404, San Jose, Bombon, Camarines Sur</div>
+        <div><span class="k">github</span> — <a href="https://github.com/borjadave404" target="_blank" rel="noopener">github.com/borjadave404</a></div>
+        <div><span class="k">facebook</span> — <a href="https://www.facebook.com/daveBorja404/" target="_blank" rel="noopener">facebook.com/daveBorja404</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer><div class="wrap">© 2026 Dave Borja — built with plain HTML, CSS &amp; JS</div></footer>
+
+<script>
+  // Tab nav
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const sections = tabs.map(t => document.querySelector(t.dataset.target));
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    document.querySelector(tab.dataset.target).scrollIntoView({ behavior: 'smooth' });
+  }));
+  const setActive = () => {
+    const y = window.scrollY + 120;
+    let current = sections[0];
+    sections.forEach(sec => { if (sec && sec.offsetTop <= y) current = sec; });
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.target === '#' + current.id));
+  };
+  window.addEventListener('scroll', setActive, { passive:true });
+  setActive();
+
+  // Hero terminal typing effect
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const termBody = document.getElementById('termBody');
+  const script = [
+    { type:'cmd', text:'whoami' },
+    { type:'out', html:'<span class="role">Dave Borja</span> — Electronics Innovator &amp; Embedded Systems Developer' },
+    { type:'cmd', text:'cat focus.txt' },
+    { type:'out', html:'Circuit design · Embedded systems · IoT · Networking' },
+  ];
+  function renderStatic(){
+    termBody.innerHTML = script.map(l => l.type==='cmd'
+      ? `<p class="term-line"><span class="prompt">$</span> ${l.text}</p>`
+      : `<p class="term-line out">${l.html}</p>`).join('');
+  }
+  if (reduceMotion) { renderStatic(); }
+  else {
+    let i = 0;
+    function typeNext(){
+      if (i >= script.length) return;
+      const line = script[i];
+      const p = document.createElement('p');
+      p.className = 'term-line' + (line.type==='out' ? ' out' : '');
+      termBody.appendChild(p);
+      if (line.type === 'cmd') {
+        let j = 0;
+        const iv = setInterval(() => {
+          p.innerHTML = '<span class="prompt">$</span> ' + line.text.slice(0, j+1);
+          j++;
+          if (j >= line.text.length) { clearInterval(iv); i++; setTimeout(typeNext, 220); }
+        }, 38);
+      } else {
+        p.innerHTML = line.html;
+        i++;
+        setTimeout(typeNext, 260);
+      }
+    }
+    typeNext();
+  }
+
+  // Skill bars (ASCII-style, filled/empty blocks)
+  const barLen = 20;
+  function bar(pct){
+    const filled = Math.round((pct/100) * barLen);
+    return '█'.repeat(filled) + '<span class="empty">' + '░'.repeat(barLen - filled) + '</span>';
+  }
+  function renderSkills(containerId, items){
+    const el = document.getElementById(containerId);
+    el.innerHTML = items.map(([name, pct]) => `
+      <div class="skill">
+        <div class="skill-top"><span class="skill-name">${name}</span><span class="skill-pct">${pct}%</span></div>
+        <div class="skill-bar">${bar(pct)}</div>
+      </div>
+    `).join('');
+  }
+  renderSkills('skills-electronics', [
+    ['Circuit Design & Simulation', 100],
+    ['Microcontroller Programming (Arduino, ESP32)', 95],
+    ['PCB Layout (KiCad / EasyEDA)', 90],
+    ['3D Enclosure Design', 90],
+    ['Troubleshooting & Repair', 90],
+    ['AutoCAD (Electrical & Mechanical)', 80],
+    ['Embedded C / C++', 75],
+    ['IoT Development & Integration', 70],
+  ]);
+  renderSkills('skills-networking', [
+    ['Linux Networking (ifconfig, netstat, ping)', 95],
+    ['Cable Termination & Physical Setup', 95],
+    ['Router & Switch Config (MikroTik, Ruijie)', 90],
+    ['VLAN Setup & Management', 85],
+    ['Wireless Network Design & Optimization', 80],
+    ['Access Point Configuration', 75],
+    ['IP Addressing, DHCP & NAT', 75],
+    ['Firewall Rules & Basic Security', 55],
+  ]);
+</script>
+
+</body>
+</html>
